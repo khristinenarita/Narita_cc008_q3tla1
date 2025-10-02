@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Output</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+        .field { margin-bottom: 10px; }
+        label { font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Submitted Data</h1>
+    <div id="output">
+        <p>Note: For static display, submit the form with method="get" to see data here. Passwords are not displayed.</p>
+    </div>
+
+    <script>
+        // Parse URL query string for GET submission
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Display function
+        function displayData() {
+            const outputDiv = document.getElementById('output');
+            let html = '<h2>Form Details:</h2>';
+
+            // Full Name
+            const firstName = getQueryParam('firstName') || '';
+            const middleName = getQueryParam('middleName') || '';
+            const lastName = getQueryParam('lastName') || '';
+            html += `<div class="field"><label>Full Name:</label> ${firstName} ${middleName} ${lastName}</div>`;
+
+            // Photo (display filename if available)
+            const photo = getQueryParam('photo') || 'No photo uploaded';
+            html += `<div class="field"><label>Photo:</label> ${photo}</div>`;
+
+            // Date of Birth
+            const dob = getQueryParam('dob') || '';
+            html += `<div class="field"><label>Date of Birth:</label> ${dob}</div>`;
+
+            // Birth Location
+            const birthLocation = getQueryParam('birthLocation') || '';
+            html += `<div class="field"><label>Birth Location:</label> ${birthLocation}</div>`;
+
+            // Sex/Gender
+            const gender = getQueryParam('gender') || '';
+            html += `<div class="field"><label>Sex/Gender:</label> ${gender}</div>`;
+
+            // Civil Status
+            const civilStatus = getQueryParam('civilStatus') || '';
+            html += `<div class="field"><label>Civil Status:</label> ${civilStatus}</div>`;
+
+            // Nationality
+            const nationality = getQueryParam('nationality') || '';
+            html += `<div class="field"><label>Nationality:</label> ${nationality}</div>`;
+
+            // Religion
+            const religion = getQueryParam('religion') || '';
+            html += `<div class="field"><label>Religion:</label> ${religion}</div>`;
+
+            // Contact Number
+            const contactNumber = getQueryParam('contactNumber') || '';
+            html += `<div class="field"><label>Contact Number:</label> ${contactNumber}</div>`;
+
+            // Email
+            const email = getQueryParam('email') || '';
+            html += `<div class="field"><label>Email Address:</label> ${email}</div>`;
+
+            // Home Address
+            const homeAddress = getQueryParam('homeAddress') || '';
+            html += `<div class="field"><label>Home Address:</label> ${homeAddress}</div>`;
+
+            // Emergency Contact
+            const emergencyName = getQueryParam('emergencyName') || '';
+            const emergencyRelationship = getQueryParam('emergencyRelationship') || '';
+            const emergencyContact = getQueryParam('emergencyContact') || '';
+            html += `<div class="field"><label>Emergency Contact:</label> ${emergencyName} (${emergencyRelationship}) - ${emergencyContact}</div>`;
+
+            // Username
+            const username = getQueryParam('username') || '';
+            html += `<div class="field"><label>Username:</label> ${username}</div>`;
+
+            // Passwords excluded
+            html += '<div class="field"><label>Password:</label> [Hidden for security]</div>';
+            html += '<div class="field"><label>Confirm Password:</label> [Hidden for security]</div>';
+
+            outputDiv.innerHTML = html;
+        }
+
+        // Run on load
+        displayData();
+    </script>
+</body>
+</html>
